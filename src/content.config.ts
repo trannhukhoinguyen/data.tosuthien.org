@@ -1,7 +1,14 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { z } from 'zod';
+import { z } from 'astro/zod';
 import { docsCategorySlugs } from './lib/docs';
+
+function removeDupsAndLowerCase(array: string[]) {
+  if (!array.length) return array
+  const lowercaseItems = array.map((str) => str.toLowerCase())
+  const distinctItems = new Set(lowercaseItems)
+  return Array.from(distinctItems)
+}
 
 const docs = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
@@ -10,7 +17,7 @@ const docs = defineCollection({
       title: z.string(),
       description: z.string().optional(),
       category: z.enum(docsCategorySlugs),
-      tags: z.array(z.string()).optional().default([]),
+      tags: z.array(z.string()).optional().default([]).transform(removeDupsAndLowerCase),
       status: z.enum(['draft', 'published', 'deprecated', 'archived']).optional(),
       author: z.string().optional(),
       editUrl: z.string().optional(),

@@ -29,11 +29,13 @@ const brands: Record<string, string> = Object.fromEntries(
 interface Props {
   name: string;
   class?: string;
+  size?: string;
+  color?: string;
   /** Stroke width for outline icons. */
   stroke?: number;
 }
 
-const { name, class: className = 'size-4', stroke } = Astro.props;
+const { name, class: className = 'size-4', stroke, width, height } = Astro.props;
 let svg = brands[name] ?? outline[name] ?? outline.link;
 if (stroke && !brands[name]) svg = svg.replace('stroke-width="1.75"', `stroke-width="${stroke}"`);
 ---
@@ -42,6 +44,7 @@ if (stroke && !brands[name]) svg = svg.replace('stroke-width="1.75"', `stroke-wi
   class:list={['icon shrink-0 place-items-center [&>svg]:size-full', className]}
   aria-hidden="true"
   set:html={svg}
+  style={`width: ${width}; height: ${height}`}
 />
 
 <style is:global>

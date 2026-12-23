@@ -39,11 +39,12 @@
     "yaml": "^2.8.3"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^5.0.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.0",
+    "astro": "^5.15.9",
+    "astro-auto-import": "^0.5.2",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3"
   },

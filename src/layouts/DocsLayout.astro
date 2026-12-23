@@ -1,10 +1,12 @@
 ---
+import BackToTop from '@/components/ui/BackToTop.astro';
 import { getCollection } from 'astro:content';
 import DocsSidebar from '@/components/layout/DocsSidebar.astro';
 import TableOfContents from '@/components/layout/TableOfContents.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { getPublicDocs, getSidebarGroups, type DocsParent } from '@/lib/docs';
 import BaseLayout from './BaseLayout.astro';
+import { cn } from '@/lib/class-merge.ts';
 
 interface Props {
   title: string;
@@ -63,7 +65,20 @@ const hasToc = headings.length > 0;
     </aside>
 
     <div class="docs-main">
+      {/* Content header */}
+      <div id='content-header' class='animate'>
+        <slot name='header' />
+      </div>
+
       <slot />
+
+      {/* Content */}
+      <div
+        id='content'
+        class={cn('max-w-none animate mt-8 md:min-w-[45ch] overflow-x-hidden', 'prose text-base')}
+      >
+        <slot />
+      </div>
     </div>
 
     {hasToc && (
@@ -72,4 +87,58 @@ const hasToc = headings.length > 0;
       </aside>
     )}
   </div>
+
+
+  {/* Sidebar */}
+  <aside
+    class='animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
+    style='height:calc(100vh - 7rem);'
+    id='sidebar'
+  >
+    <slot name='sidebar' />
+  </aside>
+  <div
+    id='sidebar-shade'
+    class='fixed top-0 start-0 w-full h-full'
+    style='display:none;background-color:#00000091;z-index:31'
+  >
+  </div>
+
+  <BackToTop header='content-header' content='content'>
+    <button
+      slot='other-icons'
+      aria-label='Toggle sidebar'
+      class='size-10 flex items-center justify-center rounded-full border-2 border-transparent bg-muted text-muted-foreground duration-300 hover:border-border/75 md:hidden sm:size-12'
+      id='sidebar-btn'
+    >
+      <Icon name='list' />
+    </button>
+  </BackToTop>
 </BaseLayout>
+
+<script>
+  // Toggle sidebar visibility on button click
+  const sidebarButton = document.getElementById('sidebar-btn')
+  const sidebar = document.getElementById('sidebar')
+  const sidebarShade = document.getElementById('sidebar-shade') as HTMLElement
+
+  if (sidebarShade) {
+    sidebarShade.addEventListener('click', () => {
+      toggleSidebar()
+    })
+  }
+
+  function toggleSidebar() {
+    if (sidebar && sidebar.classList.contains('show')) {
+      sidebar.classList.remove('show')
+      sidebarShade.style.display = 'none'
+    } else if (sidebar) {
+      sidebar.classList.add('show')
+      sidebarShade.style.display = 'block'
+    }
+  }
+
+  sidebarButton?.addEventListener('click', () => {
+    toggleSidebar()
+  })
+</script>
