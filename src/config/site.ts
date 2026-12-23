@@ -1,12 +1,11 @@
 export const siteConfig = {
   name: 'Tổ Sư Thiền',
-  title: 'Compass - An Astro documentation theme',
-  description:
-    'Compass is a free Astro documentation theme for product docs, help centers, and knowledge bases, with fast static search and MDX components.',
+  title: 'Tổ Sư Thiền',
+  description: 'Tổ Sư Thiền',
   siteUrl: 'https://compass.xocoweb.workers.dev',
-  language: 'en',
-  locale: 'en_US',
-  dateLocale: 'en-US',
+  language: 'vi',
+  locale: 'vi_VN',
+  dateLocale: 'vi_VN',
   socialImage: '/og-image.png',
   repository: 'https://github.com/xocothemes/compass',
   /** Prepended to each article's file path for "Edit this page". Leave empty to hide the link. */
